@@ -226,21 +226,6 @@ export const articlesVectorSearchDescription: INodeProperties[] = [
 				},
 			},
 			{
-				displayName: 'Latitude',
-				name: 'lat',
-				type: 'number',
-				default: 0,
-				placeholder: '30.2672',
-				description: 'Latitude coordinate for location filtering',
-				routing: {
-					send: {
-						type: 'body',
-						property: 'filter.coordinates.lat',
-						value: '={{ $value !== 0 ? $value : undefined }}',
-					},
-				},
-			},
-			{
 				displayName: 'Locations Countries',
 				name: 'locationsCountry',
 				type: 'string',
@@ -253,21 +238,6 @@ export const articlesVectorSearchDescription: INodeProperties[] = [
 						property: 'filter.locationsCountry',
 						value:
 							'={{ $value ? $value.split(",").map(v => v.trim()).filter(v => v) : undefined }}',
-					},
-				},
-			},
-			{
-				displayName: 'Longitude',
-				name: 'lon',
-				type: 'number',
-				default: 0,
-				placeholder: '-97.7431',
-				description: 'Longitude coordinate for location filtering',
-				routing: {
-					send: {
-						type: 'body',
-						property: 'filter.coordinates.lon',
-						value: '={{ $value !== 0 ? $value : undefined }}',
 					},
 				},
 			},
@@ -329,21 +299,6 @@ export const articlesVectorSearchDescription: INodeProperties[] = [
 						type: 'body',
 						property: 'pubDateTo',
 						value: '={{ $value ? $value : undefined }}',
-					},
-				},
-			},
-			{
-				displayName: 'Radius (Km)',
-				name: 'radius',
-				type: 'number',
-				default: 0,
-				placeholder: '50',
-				description: 'Search radius in kilometers',
-				routing: {
-					send: {
-						type: 'body',
-						property: 'filter.coordinates.radius',
-						value: '={{ $value > 0 ? $value : undefined }}',
 					},
 				},
 			},
@@ -454,51 +409,6 @@ export const articlesVectorSearchDescription: INodeProperties[] = [
 						property: 'filter.sourceGroup',
 						value:
 							'={{ $value ? $value.split(",").map(v => v.trim()).filter(v => v) : undefined }}',
-					},
-				},
-			},
-			{
-				displayName: 'Source Latitude',
-				name: 'sourceLat',
-				type: 'number',
-				default: 0,
-				placeholder: '40.7128',
-				description: 'Source latitude coordinate',
-				routing: {
-					send: {
-						type: 'body',
-						property: 'filter.sourceCoordinates.lat',
-						value: '={{ $value !== 0 ? $value : undefined }}',
-					},
-				},
-			},
-			{
-				displayName: 'Source Longitude',
-				name: 'sourceLon',
-				type: 'number',
-				default: 0,
-				placeholder: '-74.0060',
-				description: 'Source longitude coordinate',
-				routing: {
-					send: {
-						type: 'body',
-						property: 'filter.sourceCoordinates.lon',
-						value: '={{ $value !== 0 ? $value : undefined }}',
-					},
-				},
-			},
-			{
-				displayName: 'Source Radius (Km)',
-				name: 'sourceRadius',
-				type: 'number',
-				default: 0,
-				placeholder: '100',
-				description: 'Source search radius in kilometers',
-				routing: {
-					send: {
-						type: 'body',
-						property: 'filter.sourceCoordinates.radius',
-						value: '={{ $value > 0 ? $value : undefined }}',
 					},
 				},
 			},
